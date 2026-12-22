@@ -2,4 +2,124 @@
 
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-image: url("../images/cover-image.png");
+  background-position: center center;
+  background-attachment: fixed;
+  background-size: cover;
+  background-color: #000028;
+  font-size: 18px;
+  font-family: var(--main-font);
 }
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, auto);
+  padding: 10px 10px 66px 10px;
+  height: 100vh;
+  min-height: 668px;
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  transform: rotate(270deg) scaleX(-1);
+  bottom: 10px;
+  left: 10px;
+  width: 25px;
+  height: 25px;
+  background: url("../images/rectangle.svg") no-repeat center center;
+}
+
+
+.header__title {
+  font-weight: bold;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  color: var(--title-color);
+  text-shadow: 4px 4px 0 var(--accent-color);
+  line-height: 1em;
+  margin-top: 97px;
+  margin-bottom: 55px;
+}
+
+.header__theme-menu {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(2, auto);
+  justify-content: end;
+  align-items: start;
+  gap: 40px;
+}
+
+.header__theme-menu-button:hover {
+  cursor: pointer;
+  border-color: rgba(255, 0, 112, 0.4);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+  border-color: transparent;
+  border-bottom: 1px solid #FF0070;
+}
+
+@media (min-width: 768px) {
+  .header__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}
+
+.rec {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  justify-self: end;
+  position: relative;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  width: 62px;
+}
+
+.rec::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 25px;
+  height: 25px;
+  background: url("../images/rectangle.svg") no-repeat center center;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  justify-self: end;
+  gap: 11.5px;
+}
+
+.header__theme-menu-button {
+  appearance: none;
+  background: none;
+  border: none;
+  text-transform: lowercase;
+  color: var(--accent-color);
+  padding: 7px 13px;
+}
+
+.header__theme-menu-button_active {
+  border: 1px solid var(--accent-color);
+}
+
+.header__subtitle {
+  font-size: 18px;
+  color: var(--subtitle-color);
+  line-height: 1.2em;
+  background-color: var(--accent-color);
+  font-weight: bold;
+  padding: 5px 2px;
+  margin: 0;
+}
+
+

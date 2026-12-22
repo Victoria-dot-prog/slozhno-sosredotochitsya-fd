@@ -40,3 +40,25 @@ a {
   font-size: inherit;
   line-height: inherit;
 }
+
+a {
+  transition: color 0.3s ease-in-out;
+  text-shadow: 4px 4px 0 var(--accent-color);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+p {
+  font-size: clamp(1.125rem, 0.875rem + 0.7813vw, 1.5rem);
+  color: var(--text-color);
+}
+
