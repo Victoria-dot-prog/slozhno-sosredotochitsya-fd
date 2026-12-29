@@ -13,6 +13,13 @@
   padding-right: 10px;
 }
 
+@media (min-width: 768px) {
+  .page {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
 .header {
   display: grid;
   grid-template-columns: 1fr;
@@ -68,6 +75,15 @@
 @media (min-width: 768px) {
   .header__title {
     font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+    margin-top: 173px;
+    margin-bottom: 162px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header__title {
+    margin-top: 273px;
+    margin-bottom: 114px;
   }
 }
 
@@ -127,10 +143,20 @@
 .content {
   display: grid;
 }
+/* заголовок h2 */
+.content__title {
+  color: var(--accent-color);
+  font-size: 18px;
+}
+/* подзаголовок h3 */
+.title-decor {
+  font-size: 18px;
+  color: var(--subtitle-color);
+  background-color: var(--accent-color);
+}
 
 .content--two-columns {
   grid-template-columns: 1fr;
-  grid-template-rows: repeat(3, auto);
   gap: 25px;
 }
 
@@ -139,3 +165,44 @@
   flex-direction: column;
   gap: 15px;
 }
+
+@media all and (min-width: 768px) {
+  .content--two-columns {
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  justify-content: space-between;
+  gap: 20px;
+  }
+}
+/* вторая секция из трех колонок */
+.content--three-columns {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+/* третья секция из пяти колонок */
+.content--tips {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px; /* или сколько по макету между блоками, вроде 20.. */
+}
+
+.content--tips div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* отступ между h3 и p внутри карточки */
+}
+/* четвертая секция из картинок */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr; /* одна колонка */
+  gap: 10px; /* отступ между картинками */
+}
+
+.gallery__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+
